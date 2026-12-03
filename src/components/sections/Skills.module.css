@@ -1,0 +1,109 @@
+.stack {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.layer {
+  display: grid;
+  gap: 16px;
+  padding: 22px 20px;
+  border-bottom: 1px solid var(--line-strong);
+  position: relative;
+  transition: background 0.2s ease;
+}
+
+.layer:last-child {
+  border-bottom: 0;
+}
+
+.layer::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 5px;
+  background: var(--layer-color, var(--line-strong));
+}
+
+.layer:hover {
+  background: var(--surface-2);
+}
+
+.layer[data-layer="frontend"] {
+  --layer-color: var(--laser);
+}
+.layer[data-layer="backend"] {
+  --layer-color: var(--blue);
+}
+.layer[data-layer="automation"] {
+  --layer-color: #1f8a70;
+}
+.layer[data-layer="growth"] {
+  --layer-color: #d38b12;
+}
+.layer[data-layer="tools"] {
+  --layer-color: #7a4fd1;
+}
+.layer[data-layer="engineering"] {
+  --layer-color: var(--ink);
+  background-image: repeating-linear-gradient(45deg, var(--line) 0 1px, transparent 1px 10px);
+}
+
+@media (min-width: 800px) {
+  .layer {
+    grid-template-columns: minmax(220px, 0.8fr) 1.6fr;
+    align-items: center;
+    gap: 32px;
+    padding: 26px 30px;
+  }
+}
+
+.no {
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-weight: 700;
+  text-align: start;
+}
+
+.name {
+  font-size: 1.25rem;
+  margin-top: 2px;
+}
+
+.desc {
+  margin-top: 4px;
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  padding: 4px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--bg);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.6;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.chip:hover {
+  border-color: var(--layer-color);
+  color: var(--layer-color);
+}

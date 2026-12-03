@@ -1,0 +1,118 @@
+.grid {
+  display: grid;
+  gap: 48px;
+}
+
+@media (min-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+  }
+}
+
+.sub {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--laser);
+  letter-spacing: 0.02em;
+  margin-bottom: 16px;
+}
+
+.bio p {
+  font-size: 1.07rem;
+  margin-bottom: 16px;
+}
+
+.interestsTitle {
+  margin-top: 32px;
+}
+
+.interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.interests li {
+  white-space: normal;
+}
+
+.timeline {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* plumb line */
+.timeline::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 7px;
+  top: 8px;
+  bottom: 8px;
+  border-inline-start: 1.5px dashed var(--line-strong);
+}
+
+.timeline li {
+  position: relative;
+  padding-inline-start: 36px;
+  padding-bottom: 28px;
+}
+
+.timeline li:last-child {
+  padding-bottom: 0;
+}
+
+.node {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 8px;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--ink);
+  background: var(--bg);
+  transform: rotate(45deg);
+}
+
+.current .node {
+  border-color: var(--laser);
+  background: var(--laser);
+  box-shadow: 0 0 0 5px var(--laser-glow);
+}
+
+.period {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.now {
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--laser);
+  color: var(--on-laser);
+  font-size: 0.75rem;
+}
+
+.stepTitle {
+  margin-top: 2px;
+  font-size: 1.1rem;
+}
+
+.place {
+  font-size: 0.9rem;
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.body {
+  margin-top: 6px;
+  color: var(--muted);
+}

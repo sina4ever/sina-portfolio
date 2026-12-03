@@ -1,0 +1,23 @@
+.wrap {
+  text-align: center;
+}
+
+.code {
+  color: var(--laser);
+  font-weight: 700;
+}
+
+.title {
+  margin-top: 12px;
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  transform: rotate(-1.5deg);
+}
+
+.body {
+  margin-top: 12px;
+  color: var(--muted);
+}
+
+.home {
+  margin-top: 28px;
+}

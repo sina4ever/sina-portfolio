@@ -1,0 +1,287 @@
+.hero {
+  padding-block: 48px 72px;
+  position: relative;
+}
+
+@media (min-width: 900px) {
+  .hero {
+    padding-block: 88px 120px;
+  }
+}
+
+.grid {
+  display: grid;
+  gap: 48px;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 64px;
+  }
+}
+
+.copy {
+  min-width: 0;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--laser);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--laser-glow);
+  }
+  50% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+
+.name {
+  margin-top: 22px;
+  font-size: clamp(2.6rem, 9vw, 5.4rem);
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+/* Laser level line under the name */
+.level {
+  position: relative;
+  height: 22px;
+  margin-top: 14px;
+  max-width: 560px;
+}
+
+.beam {
+  position: absolute;
+  inset-inline: 0;
+  top: 10px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--laser) 12%, var(--laser) 88%, transparent);
+  box-shadow: 0 0 12px 1px var(--laser-glow);
+  transform-origin: center;
+  animation: sweep 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.beam::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--laser);
+  box-shadow: 0 0 14px 3px var(--laser-glow);
+}
+
+.levelTag {
+  position: absolute;
+  inset-inline-end: 48px;
+  top: -6px;
+  padding: 0 6px;
+  font-size: 0.72rem;
+  color: var(--laser);
+  background: var(--bg);
+}
+
+@keyframes sweep {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.tagline {
+  margin-top: 18px;
+  font-size: clamp(1.25rem, 3vw, 1.7rem);
+  font-weight: 700;
+}
+
+.role {
+  margin-top: 8px;
+  max-width: 52ch;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 40px 0 0;
+  max-width: 460px;
+}
+
+.stats div {
+  padding-top: 10px;
+  border-top: 1.5px solid var(--ink);
+}
+
+.stats dt {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--laser);
+  font-family: var(--font-mono), monospace;
+}
+
+.stats dd {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* Cross-section drawing */
+.drawing {
+  margin: 0;
+  padding: 18px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+.titleBlock {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px dashed var(--line-strong);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.layers {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.layer {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  animation: rise 0.6s ease both;
+}
+
+.layer[data-i="0"] {
+  background: color-mix(in srgb, var(--laser) 14%, var(--surface));
+  animation-delay: 0.45s;
+}
+.layer[data-i="1"] {
+  background: color-mix(in srgb, var(--blue) 14%, var(--surface));
+  animation-delay: 0.3s;
+}
+.layer[data-i="2"] {
+  /* pumice texture: dotted */
+  background-color: var(--surface-2);
+  background-image: radial-gradient(var(--line) 1px, transparent 1.4px);
+  background-size: 7px 7px;
+  animation-delay: 0.15s;
+}
+.layer[data-i="3"] {
+  background: color-mix(in srgb, var(--ink) 6%, var(--surface));
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.layerNo {
+  grid-row: span 2;
+  align-self: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--laser);
+}
+
+.layerName {
+  font-weight: 800;
+  font-size: 0.98rem;
+}
+
+.layerSkills {
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-align: start;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html[dir="rtl"] .layerSkills {
+  text-align: right;
+}
+
+.slab {
+  margin-top: 4px;
+  padding: 14px 12px;
+  border-radius: var(--radius);
+  background: repeating-linear-gradient(
+    45deg,
+    var(--ink) 0 1px,
+    transparent 1px 9px
+  );
+  border: 1.5px solid var(--ink);
+  font-weight: 800;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.slab span {
+  background: var(--surface);
+  padding: 2px 10px;
+}
+
+.dim {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+  font-size: 0.72rem;
+  color: var(--laser);
+}

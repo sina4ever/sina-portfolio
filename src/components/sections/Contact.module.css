@@ -1,0 +1,173 @@
+.grid {
+  display: grid;
+  gap: 40px;
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr 1.1fr;
+    gap: 56px;
+    align-items: start;
+  }
+}
+
+.sub {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--laser);
+  margin-bottom: 16px;
+}
+
+.channels {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.channel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  transition: transform 0.15s ease;
+}
+
+.channel:hover {
+  transform: translateY(-2px);
+}
+
+.channelLink {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+}
+
+.icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.channel:hover .icon {
+  background: var(--laser);
+  color: var(--on-laser);
+}
+
+.channelText {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.5;
+}
+
+.channelLabel {
+  font-weight: 800;
+}
+
+.channelValue {
+  font-size: 0.82rem;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: start;
+}
+
+html[dir="rtl"] .channelValue {
+  text-align: right;
+}
+
+.formCard {
+  padding: 22px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.form {
+  display: grid;
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--bg);
+  font-weight: 400;
+  font-size: 1rem;
+  resize: vertical;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--laser);
+  box-shadow: 0 0 0 3px var(--laser-glow);
+}
+
+.hint {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.open {
+  margin-bottom: 32px;
+  padding: 18px;
+  border: 1.5px dashed #22a06b;
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, #22a06b 8%, var(--surface));
+}
+
+.openTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+}
+
+.openDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #22a06b;
+  box-shadow: 0 0 0 4px rgba(34, 160, 107, 0.25);
+}
+
+.openRoles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.openNote {
+  margin-top: 12px;
+  font-size: 0.92rem;
+  color: var(--muted);
+}

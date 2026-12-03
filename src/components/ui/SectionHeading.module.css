@@ -1,0 +1,46 @@
+.heading {
+  margin-bottom: 40px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sheet {
+  flex: none;
+  padding: 2px 8px;
+  border: 1.5px solid var(--laser);
+  color: var(--laser);
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: var(--radius);
+}
+
+.title {
+  flex: none;
+  font-size: clamp(1.75rem, 4vw, 2.6rem);
+}
+
+.rule {
+  flex: 1;
+  height: 12px;
+  min-width: 24px;
+  border-top: 1px solid var(--line-strong);
+  /* tick marks every 8px like a ruler */
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--line-strong) 0 1px,
+    transparent 1px 8px
+  );
+  background-size: 100% 6px;
+  background-repeat: no-repeat;
+}
+
+.intro {
+  margin-top: 14px;
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: 1.05rem;
+}

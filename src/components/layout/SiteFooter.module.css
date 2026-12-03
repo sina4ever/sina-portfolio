@@ -1,0 +1,27 @@
+.footer {
+  border-top: 1px solid var(--line);
+  padding-block: 28px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  justify-content: space-between;
+}
+
+.built {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--laser);
+  box-shadow: 0 0 0 4px var(--laser-glow);
+}
